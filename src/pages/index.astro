@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const articles = (await getCollection('articles'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 6);
+---
+
+<Layout title="Home" description="Unearthing proven wisdom for tomorrow's sustainable architecture. Ancient techniques. Modern relevance.">
+  <section class="hero">
+    <div class="hero-eyebrow">◆ Architectural Wisdom</div>
+    <h1 class="hero-title">Ancient genius.<br/>Modern solutions.</h1>
+    <p class="hero-sub">From Persian wind towers to Roman underfloor heating — the techniques humans used for millennia before electricity are more relevant than ever.</p>
+  </section>
+
+  {articles.length > 0 ? (
+    <section>
+      <h2 style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: normal; letter-spacing: 0.04em; text-transform: uppercase;">Latest Articles</h2>
+      <div class="grid">
+        {articles.map((article) => (
+          <a href={`/articles/${article.slug}/`} class="card">
+            <img
+              class="card-img"
+              src={article.data.coverImage}
+              alt={article.data.title}
+              loading="lazy"
+            />
+            <div class="card-body">
+              <div class="card-title">{article.data.title}</div>
+              <p class="card-desc">{article.data.description}</p>
+              <div class="card-date">{new Date(article.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <div style="text-align:center; padding: 4rem 0; color: var(--text-muted);">
+      <p style="font-size: 1.2rem; margin-bottom: 1rem;">First articles are being generated…</p>
+      <p style="font-size: 0.9rem;">Run <code style="background:var(--bg-elevated);padding:0.2rem 0.5rem;border-radius:4px;">npm run generate</code> to create the first article.</p>
+    </div>
+  )}
+</Layout>

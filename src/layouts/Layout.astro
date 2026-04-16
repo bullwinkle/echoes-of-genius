@@ -1,0 +1,265 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description = 'Unearthing proven wisdom for tomorrow\'s sustainable architecture.', image, noindex = true } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const analyticsId = import.meta.env.PUBLIC_ANALYTICS_ID;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — Echoes of Genius</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+
+  <!-- OG / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={`${title} — Echoes of Genius`} />
+  <meta property="og:description" content={description} />
+  {image && <meta property="og:image" content={image} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${title} — Echoes of Genius`} />
+  <meta name="twitter:description" content={description} />
+  {image && <meta name="twitter:image" content={image} />}
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Umami analytics (privacy-friendly, no cookies) -->
+  <!-- Replace PUBLIC_ANALYTICS_ID in .env with your ID from https://cloud.umami.is (free) -->
+  {analyticsId && (
+    <script
+      async
+      src="https://analytics.umami.is/script.js"
+      data-website-id={analyticsId}
+    />
+  )}
+
+  <style>
+    :root {
+      --bg: #120d06;
+      --bg-card: #1c1409;
+      --bg-elevated: #251b0d;
+      --border: #3d2e18;
+      --accent: #e8a832;
+      --accent-dim: #b07820;
+      --terracotta: #c4522a;
+      --text: #f0e6d3;
+      --text-muted: #a89070;
+      --text-faint: #6b5a43;
+      --radius: 8px;
+      --max-w: 920px;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: normal;
+      color: var(--text) !important;
+      text-decoration: none !important;
+      letter-spacing: 0.01em;
+    }
+    .brand span { color: var(--accent); }
+
+    nav { display: flex; gap: 1.5rem; }
+    nav a { color: var(--text-muted); font-size: 0.9rem; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    .site-main {
+      flex: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      width: 100%;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note { color: var(--text-faint); font-size: 0.82rem; }
+
+    .footer-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-sponsor { background: var(--accent); color: #1a0e00; }
+    .btn-kofi { background: var(--terracotta); color: #fff; }
+
+    .email-form { display: flex; gap: 0.5rem; }
+    .email-form input {
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 180px;
+    }
+    .email-form input::placeholder { color: var(--text-faint); }
+    .email-form button {
+      padding: 0.45rem 0.9rem;
+      background: var(--accent-dim);
+      color: var(--text);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+      text-decoration: none !important;
+      display: block;
+      color: var(--text);
+    }
+    .card:hover { border-color: var(--accent-dim); }
+    .card-img { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--bg-elevated); }
+    .card-body { padding: 1.2rem; }
+    .card-title { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.35; margin-bottom: 0.5rem; }
+    .card-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+    .card-date { color: var(--text-faint); font-size: 0.78rem; margin-top: 0.75rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+    /* Article prose */
+    .prose { max-width: 68ch; }
+    .prose h1 { font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0 0 1rem; }
+    .prose h2 { font-family: var(--font-serif); font-size: 1.45rem; margin: 2.5rem 0 0.75rem; color: var(--accent); }
+    .prose h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+    .prose p { margin: 1rem 0; color: var(--text); }
+    .prose ul, .prose ol { margin: 1rem 0; padding-left: 1.4rem; }
+    .prose li { margin: 0.4rem 0; }
+    .prose strong { color: var(--accent); font-weight: 700; }
+    .prose em { color: var(--text-muted); }
+    .prose blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .prose img { width: 100%; border-radius: 10px; margin: 2rem 0; border: 1px solid var(--border); }
+    .prose .article-meta { color: var(--text-faint); font-size: 0.85rem; margin-bottom: 2rem; }
+    .prose .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 0; }
+    .prose .tag {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .hero-eyebrow { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; max-width: 18ch; margin-bottom: 1.2rem; }
+    .hero-sub { color: var(--text-muted); max-width: 55ch; font-size: 1.05rem; }
+
+    @media (max-width: 600px) {
+      .site-footer { flex-direction: column; align-items: flex-start; }
+      .email-form { flex-direction: column; }
+      .email-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div style="border-bottom: 1px solid var(--border);">
+    <header class="site-header">
+      <a href="/" class="brand">Echoes <span>of Genius</span></a>
+      <nav>
+        <a href="/articles">Articles</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main class="site-main">
+    <slot />
+  </main>
+
+  <div style="border-top: 1px solid var(--border);">
+    <footer class="site-footer">
+      <p class="footer-note">Ancient wisdom for modern builders.<br/>Published by Rocky × Bullwinkle Lab.</p>
+      <div class="footer-actions">
+        <a href="https://github.com/sponsors/bullwinkle" class="btn btn-sponsor">♥ Sponsor</a>
+        <a href="https://ko-fi.com/bullwinkle" class="btn btn-kofi">☕ Ko-fi</a>
+        <form class="email-form" action={`mailto:developer085@gmail.com?subject=Subscribe: Echoes of Genius`} method="GET">
+          <input type="email" name="body" placeholder="your@email.com" />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

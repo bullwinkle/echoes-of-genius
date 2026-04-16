@@ -1,0 +1,12 @@
+{
+  "name": "Echoes of Genius",
+  "short_name": "EoG",
+  "description": "Ancient architectural wisdom for modern sustainable builders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120d06",
+  "theme_color": "#e8a832",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

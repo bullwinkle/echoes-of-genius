@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.astro/
+*.log
+playwright-report/
+test-results/
+scripts/used-topics.json

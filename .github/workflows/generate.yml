@@ -1,0 +1,38 @@
+name: Generate Article
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Specific topic slug (optional, leave blank for next in sequence)'
+        required: false
+  schedule:
+    - cron: '0 7 * * 1'  # Every Monday at 7:00 UTC
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Generate article
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: npx tsx scripts/generate-article.ts
+
+      - name: Commit and push
+        run: |
+          git config user.name "Echoes Bot"
+          git config user.email "bot@echoes-of-genius.local"
+          git add src/content/articles/ scripts/used-topics.json
+          git diff --cached --quiet || git commit -m "content: add new article [$(date +%Y-%m-%d)]"
+          git push

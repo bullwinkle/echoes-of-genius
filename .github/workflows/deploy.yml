@@ -1,0 +1,39 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          PUBLIC_ANALYTICS_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+        run: npm run build
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+      # Option A: trigger Coolify webhook deploy
+      - name: Trigger Coolify deploy
+        if: ${{ vars.COOLIFY_WEBHOOK_URL != '' }}
+        run: |
+          curl -s -X POST "${{ vars.COOLIFY_WEBHOOK_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_WEBHOOK_TOKEN }}" \
+            || echo "Coolify deploy webhook failed (non-fatal)"
