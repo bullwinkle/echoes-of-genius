@@ -10,7 +10,7 @@
     "test": "npx playwright test"
   },
   "dependencies": {
-    "astro": "^4.16.0"
+    "astro": "^6.1.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.44.0",
